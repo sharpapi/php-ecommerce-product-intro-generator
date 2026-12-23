@@ -35,6 +35,8 @@ class ProductIntroGeneratorClient extends SharpApiClient
      * @return string Status URL for polling the job result
      * @throws GuzzleException
      * @api
+     *
+     * @deprecated The SharpAPI /ecommerce/product_intro endpoint stops working on 2027-06-16.
      */
     public function generateProductIntro(
         string $content,
@@ -44,6 +46,8 @@ class ProductIntroGeneratorClient extends SharpApiClient
         ?string $voiceTone = null,
         ?string $context = null
     ): string {
+        trigger_error('generateProductIntro() is deprecated: the SharpAPI /ecommerce/product_intro endpoint stops working on 2027-06-16.', E_USER_DEPRECATED);
+
         $response = $this->makeRequest('POST', '/ecommerce/product_intro', array_filter([
             'content' => $content,
             'language' => $language,
